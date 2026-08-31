@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Beauty</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1a1a1a;
+    --paper:#fbf9f7;
+    --white:#ffffff;
+    --muted:#7d7d7d;
+    --rose-gold:#c59b67;
+    --rose-gold-dark:#a37c4d;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  body{
+    background:var(--paper);
+    font-family:'Tajawal', sans-serif;
+    color:var(--ink);
+    display:flex;
+    justify-content:center;
+    padding:28px 14px 60px;
+  }
+
+  .personal-digital-card{
+    width:100%;
+    max-width:430px;
+    background:var(--white);
+    border:1px solid #e6e0d8;
+    border-radius:26px;
+    overflow:hidden;
+    box-shadow:0 18px 40px rgba(197,155,103,0.12);
+    position:relative;
+  }
+
+  .personal-digital-card::before{
+    content:"";
+    display:block;
+    height:5px;
+    background:linear-gradient(90deg, var(--ink) 0%, var(--rose-gold) 50%, var(--ink) 100%);
+  }
+
+  /* ===== غلاف ===== */
+  .personal-digital-card .hero-cover{
+    position:relative;
+    height:250px;
+    background:
+      linear-gradient(180deg, rgba(20,20,20,0.2) 0%, rgba(20,20,20,0.5) 55%, rgba(20,20,20,0.85) 100%),
+      url('https://res.cloudinary.com/dvzg70krq/image/upload/v1788190027/hero_yxe5vc.jpg') center/cover no-repeat;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    align-items:center;
+    text-align:center;
+    padding:0 20px 46px;
+  }
+
+  .personal-digital-card .eyebrow{
+    color:#f3e5d8;
+    font-family:'Cairo', sans-serif;
+    font-size:12px;
+    letter-spacing:2px;
+    font-weight:600;
+    margin-bottom:8px;
+    z-index:1;
+    text-shadow:0 2px 8px rgba(0,0,0,0.6);
+  }
+
+  .personal-digital-card .hero-cover h1{
+    font-family:'Cairo', sans-serif;
+    font-weight:900;
+    font-size:34px;
+    color:var(--white);
+    z-index:1;
+    letter-spacing:1px;
+    text-shadow:0 2px 14px rgba(0,0,0,0.6);
+  }
+
+  .personal-digital-card .logo-circle{
+    position:absolute;
+    bottom:-58px;
+    width:116px;
+    height:116px;
+    border-radius:50%;
+    background:var(--white);
+    border:4px solid var(--white);
+    outline:2px solid var(--rose-gold);
+    outline-offset:3px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    box-shadow:0 10px 22px rgba(0,0,0,0.2);
+  }
+
+  .personal-digital-card .logo-circle img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+
+  /* ===== المحتوى ===== */
+  .personal-digital-card .card-content{
+    padding-top:74px;
+    padding-bottom:30px;
+    text-align:center;
+  }
+
+  .personal-digital-card .specialty{
+    font-family:'Cairo', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    color:var(--rose-gold-dark);
+    letter-spacing:0.5px;
+  }
+
+  .personal-digital-card .divider{
+    width:46px;
+    height:3px;
+    background:var(--rose-gold);
+    margin:14px auto 14px;
+    border-radius:3px;
+  }
+
+  .personal-digital-card .short-note{
+    font-size:14px;
+    line-height:1.9;
+    color:var(--muted);
+    max-width:320px;
+    margin:0 auto 26px;
+  }
+
+  /* ===== الأزرار ===== */
+  .personal-digital-card .contact-buttons{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    padding:0 22px;
+  }
+
+  .personal-digital-card .contact-btn{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:var(--white);
+    border:1.5px solid #e6e0d8;
+    border-radius:16px;
+    padding:0 18px;
+    min-height:60px;
+    text-decoration:none;
+    color:var(--ink);
+    cursor:pointer;
+    transition:background .18s ease, color .18s ease, transform .12s ease, border-color .18s ease;
+  }
+
+  .personal-digital-card .contact-btn:active{
+    transform:scale(0.98);
+  }
+
+  .personal-digital-card .contact-btn:hover{
+    background:var(--ink);
+    border-color:var(--ink);
+    color:var(--white);
+  }
+
+  .personal-digital-card .contact-btn:hover .icon{
+    background:var(--rose-gold);
+    color:var(--white);
+  }
+
+  .personal-digital-card .contact-btn:hover .arrow{
+    color:var(--rose-gold);
+  }
+
+  .personal-digital-card .contact-btn.primary{
+    background:var(--rose-gold);
+    border-color:var(--rose-gold);
+    color:var(--white);
+  }
+
+  .personal-digital-card .contact-btn.primary .icon{
+    background:var(--white);
+    color:var(--rose-gold-dark);
+  }
+
+  .personal-digital-card .contact-btn.primary .arrow{
+    color:var(--white);
+    opacity:0.85;
+  }
+
+  .personal-digital-card .contact-btn.primary:hover{
+    background:var(--ink);
+    border-color:var(--ink);
+    color:var(--white);
+  }
+
+  .personal-digital-card .contact-btn.primary:hover .icon{
+    background:var(--rose-gold);
+    color:var(--white);
+  }
+
+  .personal-digital-card .contact-btn.primary:hover .arrow{
+    color:var(--white);
+  }
+
+  .personal-digital-card .right{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    font-family:'Cairo', sans-serif;
+    font-size:16px;
+    font-weight:700;
+  }
+
+  .personal-digital-card .icon{
+    width:40px;
+    height:40px;
+    border-radius:12px;
+    background:#f4efe9;
+    color:var(--rose-gold-dark);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    transition: background .18s ease, color .18s ease;
+  }
+
+  .personal-digital-card .icon svg{
+    width:20px;
+    height:20px;
+  }
+
+  .personal-digital-card .arrow{
+    color:var(--muted);
+    font-size:20px;
+    opacity:0.7;
+  }
+
+  .personal-digital-card .footer-note{
+    text-align:center;
+    font-size:11px;
+    color:var(--muted);
+    letter-spacing:3px;
+    margin-top:28px;
+    font-family:'Cairo', sans-serif;
+  }
+
+  @media(max-width:420px){
+    .personal-digital-card .hero-cover h1{font-size:29px;}
+    .personal-digital-card .logo-circle{width:104px;height:104px;bottom:-52px;}
+    .personal-digital-card .card-content{padding-top:66px;}
+    .personal-digital-card .contact-btn{min-height:56px;}
+    .personal-digital-card .right{font-size:14.5px;}
+  }
+</style>
+</head>
+<body>
+
+<section class="personal-digital-card">
+
+  <div class="hero-cover">
+    <span class="eyebrow">عالم الأناقة والجمال العصري</span>
+    <h1>Royal Beauty</h1>
+
+    <div class="logo-circle">
+      <img src="https://res.cloudinary.com/dvzg70krq/image/upload/v1788190027/logo_zmasmh.jpg" alt="شعار Royal Beauty">
+    </div>
+  </div>
+
+  <div class="card-content">
+
+    <p class="specialty">بإدارة الكوافيرة علا الجاموس</p>
+    <div class="divider"></div>
+    <p class="short-note">
+      نقدم أحدث صيحات العناية بالبشرة، الشعر، والمكياج لتتألقي في كل مناسبة. تواصلي معنا أو احجزي موعدك الإلكتروني بسهولة.
+    </p>
+
+    <div class="contact-buttons">
+
+      <!-- الحجز الإلكتروني -->
+      <a class="contact-btn primary" href="https://royalbeauty.netlify.app/services.html" target="_blank">
+        <span class="right">
+          <span class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          </span>
+          الحجز الإلكتروني
+        </span>
+        <span class="arrow">‹</span>
+      </a>
+
+      <!-- زر الاتصال المباشر -->
+      <a class="contact-btn" href="tel:+963980507641" id="callBtn">
+        <span class="right">
+          <span class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </span>
+          اتصال مباشر
+        </span>
+        <span class="arrow">‹</span>
+      </a>
+
+      <!-- زر الواتساب المباشر المحدث -->
+      <a class="contact-btn" href="https://wa.me/963980507641" target="_blank" rel="noopener noreferrer">
+        <span class="right">
+          <span class="icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          </span>
+          راسلنا عبر واتساب
+        </span>
+        <span class="arrow">‹</span>
+      </a>
+
+      <!-- زر فيسبوك -->
+      <a class="contact-btn" href="https://www.facebook.com/share/18Pv1Gg2aD/" target="_blank">
+        <span class="right">
+          <span class="icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
+          </span>
+          صفحتنا على فيسبوك
+        </span>
+        <span class="arrow">‹</span>
+      </a>
+
+      <!-- زر الموقع -->
+      <a class="contact-btn" href="https://maps.app.goo.gl/r9vPTzafKR8mwx1AA" target="_blank">
+        <span class="right">
+          <span class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          موقع الصالون
+        </span>
+        <span class="arrow">‹</span>
+      </a>
+
+    </div>
+
+    <p class="footer-note">ROYAL BEAUTY SALON</p>
+
+  </div>
+
+</section>
+
+<script>
+  document.getElementById('callBtn').addEventListener('click', function(e) {
+    const phone = "+963980507641";
+    if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+      window.location.href = "tel:" + phone;
+    }
+  });
+</script>
+
+</body>
+</html>
