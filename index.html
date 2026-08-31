@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Royal Beauty</title>
+<!-- ربط ملف الـ Manifest الخاص بالـ PWA -->
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#c59b67">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -250,6 +253,62 @@
     font-family:'Cairo', sans-serif;
   }
 
+  /* ===== بانر التثبيت المخصص ===== */
+  #install-banner {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    max-width: 390px;
+    margin: 0 auto;
+    background: var(--ink);
+    color: var(--white);
+    padding: 14px 18px;
+    border-radius: 16px;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    z-index: 9999;
+    border: 1px solid var(--rose-gold);
+  }
+
+  #install-banner strong {
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+  }
+
+  #install-banner p {
+    margin: 3px 0 0;
+    font-size: 12px;
+    color: #ccc;
+  }
+
+  .banner-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  #install-btn {
+    background: var(--rose-gold);
+    color: var(--white);
+    border: none;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  #close-banner {
+    background: transparent;
+    color: #aaa;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+  }
+
   @media(max-width:420px){
     .personal-digital-card .hero-cover h1{font-size:29px;}
     .personal-digital-card .logo-circle{width:104px;height:104px;bottom:-52px;}
@@ -345,6 +404,18 @@
 
 </section>
 
+<!-- بانر التثبيت المخصص للـ PWA -->
+<div id="install-banner">
+  <div>
+    <strong>تثبيت تطبيق Royal Beauty</strong>
+    <p>احصل على أسرع وصول لخدمات الصالون.</p>
+  </div>
+  <div class="banner-actions">
+    <button id="install-btn">تثبيت</button>
+    <button id="close-banner">إغلاق</button>
+  </div>
+</div>
+
 <script>
   document.getElementById('callBtn').addEventListener('click', function(e) {
     const phone = "+963980507641";
@@ -352,6 +423,42 @@
       window.location.href = "tel:" + phone;
     }
   });
+
+  // البرمجة المسؤولة عن PWA وتثبيت التطبيق
+  let deferredPrompt;
+  const installBanner = document.getElementById('install-banner');
+  const installBtn = document.getElementById('install-btn');
+  const closeBtn = document.getElementById('close-banner');
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBanner.style.display = 'flex';
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        console.log('تم تثبيت التطبيق بنجاح');
+      }
+      deferredPrompt = null;
+      installBanner.style.display = 'none';
+    }
+  });
+
+  closeBtn.addEventListener('click', () => {
+    installBanner.style.display = 'none';
+  });
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js')
+        .then((reg) => console.log('Service Worker registered', reg))
+        .catch((err) => console.log('Service Worker error', err));
+    });
+  }
 </script>
 
 </body>
