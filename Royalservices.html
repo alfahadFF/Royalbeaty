@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Royal Beauty | المنيو الرقمي لخدمات التجميل والعرائس</title>
+
+  <!-- الخطوط الرسمية والأيقونات -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #9d174d;          /* ياقوتي ملكي فاخر */
+      --primary-hover: #831843;
+      --primary-light: #fff1f2;
+      --gold: #d4af37;             /* ذهبي */
+      --surface: #ffffff;
+      --bg: #fcf8fa;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #f1e2e8;
+      --shadow-sm: 0 4px 15px rgba(157, 23, 77, 0.06);
+      --shadow-md: 0 12px 28px -6px rgba(157, 23, 77, 0.15);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 26px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Tajawal', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 95px;
+    }
+
+    .app-shell {
+      max-width: 640px;
+      margin: 0 auto;
+      background: var(--bg);
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* رأس الصفحة */
+    header {
+      background: linear-gradient(135deg, #4c0519 0%, #831843 60%, #9d174d 100%);
+      color: #ffffff;
+      padding: clamp(24px, 5vw, 36px) 16px 32px;
+      text-align: center;
+      border-bottom-left-radius: 32px;
+      border-bottom-right-radius: 32px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .brand-avatar-box {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      padding: 3px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .brand-logo {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .brand-name {
+      font-family: 'Cairo', sans-serif;
+      font-size: clamp(1.4rem, 4.5vw, 1.85rem);
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      margin-bottom: 2px;
+    }
+
+    .brand-tag {
+      font-size: 0.85rem;
+      color: #ffe4e6;
+      font-weight: 500;
+    }
+
+    .preview-mode-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(212, 175, 55, 0.2);
+      color: #fef08a;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    /* سلايدر العروض التفاعلي 3D Coverflow */
+    .hero-wrap {
+      padding: 18px 0 10px;
+      background: transparent;
+      margin-top: -16px;
+    }
+
+    .hero-title {
+      text-align: center;
+      color: var(--primary);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 900;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .coverflow {
+      position: relative;
+      height: 220px;
+      perspective: 1100px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .cf-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .cf-slide {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 78%;
+      height: 100%;
+      margin-left: -39%;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      background: #000;
+    }
+
+    .cf-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cf-slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(76, 5, 25, 0.95) 0%, rgba(76, 5, 25, 0.25) 65%, transparent 100%);
+    }
+
+    .cf-info {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      padding: 12px 14px;
+      z-index: 2;
+      color: #fff;
+    }
+
+    .cf-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: #000;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 900;
+      font-size: 0.65rem;
+      padding: 2px 8px;
+      border-radius: 12px;
+      margin-bottom: 4px;
+    }
+
+    .cf-title {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 2px;
+      color: #ffffff;
+    }
+
+    .cf-hint {
+      font-size: 0.72rem;
+      color: var(--gold);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    /* شريط الأقسام */
+    .cat-nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: rgba(252, 248, 250, 0.96);
+      backdrop-filter: blur(10px);
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cat-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .cat-nav::-webkit-scrollbar { display: none; }
+
+    .cat-btn {
+      white-space: nowrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cat-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(157, 23, 77, 0.25);
+    }
+
+    /* شبكة الخدمات */
+    .services-grid {
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .img-box {
+      width: 100%;
+      height: 200px;
+      position: relative;
+      background: #222;
+      overflow: hidden;
+    }
+
+    .img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .service-card:hover .img-box img {
+      transform: scale(1.04);
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(76, 5, 25, 0.88);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 12px;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .srv-cat {
+      font-size: 0.72rem;
+      color: var(--primary);
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .srv-title {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .srv-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      line-height: 1.5;
+      flex-grow: 1;
+    }
+
+    .srv-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: auto;
+    }
+
+    .btn-book {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 7px 16px;
+      border-radius: 10px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-book:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-book.booked {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* فقاعة الحجز العائمة */
+    .booking-bubble {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120px);
+      width: calc(100% - 32px);
+      max-width: 580px;
+      background: linear-gradient(135deg, #4c0519, #831843);
+      color: #ffffff;
+      padding: 13px 20px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 12px 30px rgba(131, 24, 67, 0.45);
+      z-index: 90;
+      cursor: pointer;
+      border: 1px solid var(--gold);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .bubble-info {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bubble-count {
+      background: var(--gold);
+      color: #000;
+      font-size: 0.8rem;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 12px;
+    }
+
+    .bubble-action {
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 14px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* نافذة تفاصيل العرض المنبثقة من السلايدر */
+    .offer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1050;
+      padding: 16px;
+    }
+
+    .offer-overlay.active { display: flex; }
+
+    .offer-modal-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 500px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      animation: popUp 0.25s ease-out;
+      border: 1px solid var(--gold);
+    }
+
+    .offer-modal-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      background: #000;
+    }
+
+    .offer-modal-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .offer-modal-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: var(--gold);
+      color: #000;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 900;
+      font-size: 0.78rem;
+      padding: 3px 12px;
+      border-radius: 20px;
+    }
+
+    .offer-modal-body {
+      padding: 18px;
+    }
+
+    .offer-modal-title {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .offer-modal-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 18px;
+      background: var(--bg);
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .offer-modal-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-add-offer {
+      flex: 2;
+      background: linear-gradient(135deg, #831843, var(--primary));
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-close-offer {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* نافذة استكمال الحجز والمعاينة */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal-overlay.active { display: flex; }
+
+    .modal-content {
+      background: var(--surface);
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      padding: 22px 18px 32px;
+      animation: slideUp 0.28s ease-out;
+      border-top: 3px solid var(--primary);
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .modal-title {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-close {
+      background: var(--bg);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-weight: bold;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .selected-list {
+      margin-bottom: 16px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .sel-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .sel-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .sel-cat {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .sel-remove {
+      color: #ef4444;
+      background: none;
+      border: none;
+      font-size: 1.05rem;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+      margin-top: 10px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      background: #fff;
+    }
+
+    .form-input:focus, .form-select:focus {
+      border-color: var(--primary);
+    }
+
+    .btn-confirm {
+      width: 100%;
+      background: linear-gradient(135deg, #831843, var(--primary));
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      box-shadow: 0 4px 15px rgba(157, 23, 77, 0.25);
+    }
+
+    /* كرت التذكرة */
+    .ticket-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1100;
+      padding: 14px;
+    }
+
+    .ticket-overlay.active { display: flex; }
+
+    .ticket-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 480px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+      animation: popUp 0.25s ease-out;
+    }
+
+    @keyframes popUp {
+      from { transform: scale(0.94); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .ticket-head {
+      background: linear-gradient(135deg, #4c0519, #831843);
+      color: #fff;
+      padding: 18px 16px;
+      text-align: center;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .ticket-head h3 {
+      font-size: 1.15rem;
+      font-weight: 900;
+    }
+
+    .ticket-ref {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.2);
+      color: #fef08a;
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-family: monospace;
+      margin-top: 5px;
+    }
+
+    .ticket-details {
+      padding: 16px;
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .ticket-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 7px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .ticket-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .ticket-lbl {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+
+    .ticket-val {
+      font-weight: 800;
+      color: var(--text);
+      text-align: left;
+    }
+
+    .ticket-notice {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #fecdd3;
+      padding: 8px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .ticket-actions {
+      display: flex;
+      gap: 10px;
+      padding: 0 16px 16px;
+    }
+
+    .btn-ticket {
+      flex: 1;
+      padding: 11px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-ticket-close {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-ticket-reset {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-whatsapp {
+      background: #25d366;
+      color: #ffffff;
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell" style="background-image: url('https://res.cloudinary.com/dvzg70krq/image/upload/v1788190027/hero_yxe5vc.jpg'); background-size: cover; background-position: center;">
+  
+  <header>
+    <div class="brand-avatar-box">
+      <img class="brand-logo" src="https://res.cloudinary.com/dvzg70krq/image/upload/v1788190027/logo_zmasmh.jpg" alt="شعار المركز">
+    </div>
+    <h1 class="brand-name">Royal Beauty</h1>
+    <p class="brand-tag">أرقى باقات تلبيس العرائس، فساتين السهرة، والعناية المتكاملة</p>
+    <div>
+      <span class="preview-mode-tag"><i class="fa-solid fa-wand-magic-sparkles"></i> منيو الحجز الرقمي التفاعلي</span>
+    </div>
+  </header>
+
+  <!-- سلايدر العروض التفاعلي 3D Coverflow -->
+  <section class="hero-wrap">
+    <div class="hero-title">
+      <i class="fa-solid fa-crown" style="color:var(--gold);"></i>
+      <span>باقات وعروض حصرية (انقري للتفاصيل)</span>
+    </div>
+    <div class="coverflow" id="coverflow">
+      <div class="cf-track" id="cfTrack"></div>
+    </div>
+  </section>
+
+  <!-- شريط التصنيفات -->
+  <nav class="cat-nav-wrap">
+    <div class="cat-nav" id="catNav">
+      <button class="cat-btn active" data-cat="all">🌟 الكل</button>
+      <button class="cat-btn" data-cat="عرائس">👑 تلبيس وتجهيز عرائس</button>
+      <button class="cat-btn" data-cat="مكياج">💄 ميك آب وسهرات</button>
+      <button class="cat-btn" data-cat="شعر">💇‍♀️ شعر وتصفيف</button>
+      <button class="cat-btn" data-cat="بشرة">💆‍♀️ بشرة وجسم</button>
+      <button class="cat-btn" data-cat="حناء وأظافر">💅 حناء وأظافر</button>
+    </div>
+  </nav>
+
+  <!-- شبكة الخدمات -->
+  <main class="services-grid" id="servicesGrid"></main>
+
+</div>
+
+<!-- فقاعة الحجز العائمة -->
+<div class="booking-bubble" id="bookingBubble" onclick="openBookingModal()">
+  <div class="bubble-info">
+    <i class="fa-solid fa-calendar-check"></i>
+    <span>جدول خدماتك المختارة</span>
+    <span class="bubble-count" id="bubbleCount">0</span>
+  </div>
+  <div class="bubble-action">
+    <span>استكمال الحجز</span>
+    <i class="fa-solid fa-arrow-left"></i>
+  </div>
+</div>
+
+<!-- نافذة تفاصيل العرض المنبثقة من السلايدر -->
+<div class="offer-overlay" id="offerModal">
+  <div class="offer-modal-card">
+    <div class="offer-modal-img-wrap">
+      <img id="offModalImg" src="" alt="صورة العرض">
+      <span class="offer-modal-badge" id="offModalBadge"></span>
+    </div>
+    <div class="offer-modal-body">
+      <h3 class="offer-modal-title" id="offModalTitle"></h3>
+      <p class="offer-modal-desc" id="offModalDesc"></p>
+      
+      <div class="offer-modal-actions">
+        <button class="btn-add-offer" id="btnBookOffer">
+          <i class="fa-solid fa-calendar-plus"></i>
+          <span>احجزي هذا العرض الآن</span>
+        </button>
+        <button class="btn-close-offer" onclick="closeOfferModal()">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة الموعد -->
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 class="modal-title">
+        <i class="fa-solid fa-sparkles"></i>
+        <span>تفاصيل باقة الخدمات والموعد</span>
+      </h2>
+      <button class="btn-close" onclick="closeBookingModal()">✕</button>
+    </div>
+
+    <div class="selected-list" id="selectedList"></div>
+
+    <div class="form-group">
+      <label>اسم العروس / الزبونة الكريمة <span style="color:#ef4444">*</span></label>
+      <input type="text" class="form-input" id="custName" placeholder="الاسم الكامل" required>
+    </div>
+
+    <div class="form-group">
+      <label>اليوم المفضل للحضور:</label>
+      <select class="form-select" id="bookingDay">
+        <option>الخميس القادم</option>
+        <option>الجمعة</option>
+        <option>السبت</option>
+        <option>الأحد</option>
+        <option>خلال منتصف الأسبوع</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>ساعة البدء والحضور المفضلة:</label>
+      <select class="form-select" id="bookingTime">
+        <option>10:00 صباحاً (الفترة الصباحية الأولى)</option>
+        <option>12:00 ظهراً</option>
+        <option>02:00 بعد الظهر</option>
+        <option>04:00 عصراً (فترة سهرات ومناسبات)</option>
+        <option>06:00 مساءً</option>
+      </select>
+    </div>
+
+    <button class="btn-confirm" onclick="generateTicketPreview()">
+      <i class="fa-solid fa-ticket"></i> معاينة بطاقة حجز الصالون
+    </button>
+  </div>
+</div>
+
+<!-- بطاقة تذكرة المعاينة -->
+<div class="ticket-overlay" id="ticketModal">
+  <div class="ticket-card">
+    <div class="ticket-head">
+      <h3>بطاقة حجز مركز التجميل</h3>
+      <div class="ticket-ref" id="ticketCode">ROYAL-0000</div>
+    </div>
+
+    <div class="ticket-details">
+      <div class="ticket-row">
+        <span class="ticket-lbl">اسم العميلة:</span>
+        <span class="ticket-val" id="tName">-</span>
+      </div>
+      <div class="ticket-row">
+        <span class="ticket-lbl">موعد وساعة الحضور:</span>
+        <span class="ticket-val" style="color:var(--primary);" id="tDateTime">-</span>
+      </div>
+      <div class="ticket-row">
+        <span class="ticket-lbl">الخدمات المحجوزة:</span>
+        <span class="ticket-val" id="tServices" style="font-size:0.82rem;">-</span>
+      </div>
+
+      <div class="ticket-notice">
+        <i class="fa-solid fa-circle-check"></i> تم إعداد بيانات الحجز بنجاح
+      </div>
+    </div>
+
+    <div class="ticket-actions" style="flex-direction: column; gap: 5px;">
+      <button type="button" class="btn-whatsapp" onclick="sendToWhatsApp()">
+        <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i> إرسال الحجز عبر واتساب
+      </button>
+      <div style="display: flex; gap: 10px; width: 100%;">
+        <button type="button" class="btn-ticket btn-ticket-close" onclick="closeTicketModal()">إغلاق</button>
+        <button type="button" class="btn-ticket btn-ticket-reset" onclick="resetAll()">حجز جديد</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // بيانات العروض للسلايدر (محدثة بالبكج الشامل والفساتين والقفاطين بدون أسعار)
+  const offersData = [
+    {
+      id: 101,
+      cat: "عروض خاصة",
+      title: "بكج عروس شامل الملكي",
+      badge: "عرض الموسم 👑",
+      desc: "مكياج عروس شامل جمالك يومك... يستحق الأفضل، مع تسريحة شعر، عناية متكاملة، وتجهيز كامل للعروس.",
+      img: "https://res.cloudinary.com/dvzg70krq/image/upload/v1788189172/1788187313655_sivkdw.jpg"
+    },
+    {
+      id: 102,
+      cat: "عروض خاصة",
+      title: "صالة فساتين خاصة وقفاطين",
+      badge: "أحدث الموديلات ✨",
+      desc: "تأجير فساتين خاصة وتوفر قفاطين راقية تمنحك إطلالة ساحرة ومميزة في جميع مناسباتك وأفراحك.",
+      img: "https://res.cloudinary.com/dvzg70krq/image/upload/v1788189170/1788187393143_yxuhg7.jpg"
+    }
+  ];
+
+  // بيانات الخدمات الكاملة مع العناوين والصور المطابقة بدون أسعار
+  const servicesData = [
+    {
+      id: 1,
+      cat: "عرائس",
+      title: "مكياج عروس شامل جمالك يومك... يستحق الأفضل",
+      desc: "باقة متكاملة للعروس تشمل مكياج سينمائي وتجهيز كامل لإطلالة ملكية لا تُنسى في ليلة العمر.",
+      tag: "مكياج عروس شامل",
+      img: "https://res.cloudinary.com/dvzg70krq/image/upload/v1788189172/1788187313655_sivkdw.jpg"
+    },
+    {
+      id: 2,
+      cat: "عرائس",
+      title: "صالة فساتين خاصة تأجير فساتين وقفاطين",
+      desc: "تشكيلة واسعة وراقية من فساتين السهرة والزفاف والقفاطين المغربية والعصرية لتناسب كافة الأذواق.",
+      tag: "فساتين وقفاطين",
+      img: "https://res.cloudinary.com/dvzg70krq/image/upload/v1788189156/1788188495415_g0mmwo.jpg"
+    },
+    {
+      id: 3,
+      cat: "مكياج",
+      title: "مكياج احترافي لإطلالة تُبرز جمالك الطبيعي",
+      desc: "مكياج سهرة وخطوبة احترافي يبرز ملامح الوجه بأسلوب راقي وألوان ثابتة ومناسبة لكل المناسبات.",
+      tag: "مكياج احترافي",
+      img: "https://res.cloudinary.com/dvzg70krq/image/upload/v1788189166/1788188218372_ftqbkx.jpg"
+    },
+    {
+      id: 4,
+      cat: "شعر",
+      title: "شعرك هو تاج جمالك",
+      desc: "تسريحات شعر فخمة وعصرية، ويفي ورفعات عرائسية ومسائية تزيد من جاذبية إطلالتك.",
+      tag: "تصفيف وتسريحات",
+      img: "https://res.cloudinary.com/dvzg70krq/image/upload/v1788189177/1788186580849_ytqpcl.jpg"
+    },
+    {
+      id: 5,
+      cat: "شعر",
+      title: "احدث القصات مع ليس او سشوار",
+      desc: "قصات شعر عصرية ومبتكرة تناسب شكل وجهك مع سشوار أو ليس نهائي يمنحك نعومة ولمعاناً.",
+      tag: "قص وسشوار",
+      img: "https://res.cloudinary.com/dvzg70krq/image/upload/v1788189151/1788188159447_jc9msb.jpg"
+    },
+    {
+      id: 6,
+      cat: "شعر",
+      title: "صبغة الألوان الغوامق خالية من الأمونيا مع ليس للشعر",
+      desc: "صبغات غنية بالدرجات الداكنة الخالية تماماً من الأمونيا لحماية الشعر مع تصفيف ليس أنيق.",
+      tag: "صبغة خالية من الأمونيا",
+      img: "https://res.cloudinary.com/dvzg70krq/image/upload/v1788189161/1788187626901_uab5im.jpg"
+    },
+    {
+      id: 7,
+      cat: "شعر",
+      title: "صبغة ومع خصل الهايلايت مع جلسة تريتمنت معالجة للشعر بجهاز النانو",
+      desc: "إطلالة ملونة عصرية بالهايلايت مع علاج عميق بجهاز النانو ميست لإصلاح الخصل وتغذيتها.",
+      tag: "هايلايت وتريتمنت نانو",
+      img: "https://res.cloudinary.com/dvzg70krq/image/upload/v1788189157/1788187575452_k2xphz.jpg"
+    },
+    {
+      id: 8,
+      cat: "شعر",
+      title: "بروتين برازيلي النتيجة مضمونة 100%",
+      desc: "فرد وتنعيم برازيلي أصلي يعالج التموجات والتقصف، يمنح الشعر انسيابية حريرية تدوم طويلاً.",
+      tag: "بروتين برازيلي مضمون",
+      img: "https://res.cloudinary.com/dvzg70krq/image/upload/v1788189161/1788186165559_xzivkq.jpg"
+    },
+    {
+      id: 9,
+      cat: "شعر",
+      title: "تريتمنت علاجي بجهاز النانو مع أفضل الكريمات المغذية",
+      desc: "جلسة علاجية متقدمة لترميم الشعر التالف وإعادة الحيادية والرطوبة باستخدام أحدث تقنيات النانو.",
+      tag: "علاج نانو للشعر",
+      img: "https://res.cloudinary.com/dvzg70krq/image/upload/v1788189138/1788188408984_ycp6rv.jpg"
+    },
+    {
+      id: 10,
+      cat: "عرائس",
+      title: "عروض مرافقة العروس لأن أجمل اللحظات تكتمل مع من نحب",
+      desc: "باقات خاصة وتخفيضات لمرافقات العروس (مكياج وتسريحة) لتتألقن جميعاً بروح الفريق الواحد في الحفل.",
+      tag: "عروض المرافقات",
+      img: "https://res.cloudinary.com/dvzg70krq/image/upload/v1788189167/1788186995810_pm1n15.jpg"
+    },
+    {
+      id: 11,
+      cat: "بشرة",
+      title: "تنظيف بشرة عادي بجهاز البخار",
+      desc: "جلسة تنظيف كلاسيكية بالبخار لإزالة الشوائب السطحية وإنعاش البشرة ومنحها ملمساً نقياً.",
+      tag: "تنظيف بالبخار",
+      img: "https://res.cloudinary.com/dvzg70krq/image/upload/v1788189144/1788186378929_cjhfuy.jpg"
+    },
+    {
+      id: 12,
+      cat: "بشرة",
+      title: "تنظيف بشرة عميق ومتخصص بأحدث الأجهزة المتطورة",
+      desc: "إزالة الرؤوس السوداء، تقشير عميق، وترطيب مكثف باستخدام أحدث التقنيات الطبية والتجميلية.",
+      tag: "تنظيف بشرة عميق",
+      img: "https://res.cloudinary.com/dvzg70krq/image/upload/v1788189167/1788187111879_osqwcm.jpg"
+    },
+    {
+      id: 13,
+      cat: "حناء وأظافر",
+      title: "نقش حناء احترافي أجمل النقوش العصرية والكلاسيكية للمناسبات والأفراح",
+      desc: "رسومات حناء دقيقة ومميزة بأيدي خبيرات محترفات تناسب كافة المناسبات والأعراس.",
+      tag: "نقش حناء أصيل",
+      img: "https://res.cloudinary.com/dvzg70krq/image/upload/v1788189155/1788188675289_iv0sfx.jpg"
+    },
+    {
+      id: 14,
+      cat: "حناء وأظافر",
+      title: "تركيب رموش رمش برمش مع صبغ الحواجب",
+      desc: "تكثيف وتطويل الرموش بطريقة شعرة بشعرة الطبيعية مع صبغ وترتيب الحواجب لعينين ساحرتين.",
+      tag: "رموش وحواجب",
+      img: "https://res.cloudinary.com/dvzg70krq/image/upload/v1788189142/1788188313363_uijaf5.jpg"
+    },
+    {
+      id: 15,
+      cat: "حناء وأظافر",
+      title: "جل كلر للأظافر يدين وقدمين مع بديكير وجاكوزي",
+      desc: "عناية متكاملة باليدين والردمين، بديكير ومانيكير مريح مع جاكوزي وطلای جل كلر ثابت وفخم.",
+      tag: "جل كلر وبديكير",
+      img: "https://res.cloudinary.com/dvzg70krq/image/upload/v1788189140/1788188364062_uaefsr.jpg"
+    }
+  ];
+
+  let bookedServices = [];
+  let currentOfferIdx = 0;
+  let activeOfferObj = null;
+  let coverflowInterval;
+
+  // إعداد السلايدر وربطه بالنقر لعرض التفاصيل فوراً
+  function initCoverflow() {
+    const track = document.getElementById('cfTrack');
+    track.innerHTML = '';
+    
+    offersData.forEach((off, idx) => {
+      const slide = document.createElement('div');
+      slide.className = 'cf-slide';
+      slide.innerHTML = `
+        <img src="${off.img}" alt="${off.title}">
+        <div class="cf-info">
+          <span class="cf-badge">${off.badge}</span>
+          <div class="cf-title">${off.title}</div>
+          <div class="cf-hint">👈 انقري لمشاهدة التفاصيل والحجز</div>
+        </div>
+      `;
+      slide.addEventListener('click', () => {
+        currentOfferIdx = idx;
+        updateCoverflow();
+        openOfferModal(off);
+      });
+      track.appendChild(slide);
+    });
+
+    updateCoverflow();
+    if (offersData.length > 1) {
+      coverflowInterval = setInterval(() => {
+        currentOfferIdx = (currentOfferIdx + 1) % offersData.length;
+        updateCoverflow();
+      }, 4000);
+    }
+  }
+
+  function updateCoverflow() {
+    const slides = document.querySelectorAll('.cf-slide');
+    const total = slides.length;
+
+    slides.forEach((slide, idx) => {
+      const offset = idx - currentOfferIdx;
+      if (offset === 0) {
+        slide.style.transform = `translateX(0px) translateZ(0px) rotateY(0deg) scale(1)`;
+        slide.style.opacity = '1';
+        slide.style.zIndex = '10';
+      } else if (offset === -1 || (offset > 0 && currentOfferIdx === 0 && idx === total - 1)) {
+        slide.style.transform = `translateX(-50%) translateZ(-150px) rotateY(30deg) scale(0.85)`;
+        slide.style.opacity = '0.65';
+        slide.style.zIndex = '5';
+      } else if (offset === 1 || (offset < 0 && currentOfferIdx === total - 1 && idx === 0)) {
+        slide.style.transform = `translateX(50%) translateZ(-150px) rotateY(-30deg) scale(0.85)`;
+        slide.style.opacity = '0.65';
+        slide.style.zIndex = '5';
+      } else {
+        slide.style.transform = `translateX(${offset * 100}%) translateZ(-300px) scale(0.5)`;
+        slide.style.opacity = '0';
+        slide.style.zIndex = '1';
+      }
+    });
+  }
+
+  // فتح نافذة تفاصيل العرض المنبثقة مع زر الحجز
+  function openOfferModal(off) {
+    activeOfferObj = off;
+    document.getElementById('offModalImg').src = off.img;
+    document.getElementById('offModalBadge').innerText = off.badge;
+    document.getElementById('offModalTitle').innerText = off.title;
+    document.getElementById('offModalDesc').innerText = off.desc;
+
+    const btnBookOffer = document.getElementById('btnBookOffer');
+    const isBooked = bookedServices.some(b => b.id === off.id);
+    
+    if (isBooked) {
+      btnBookOffer.innerHTML = '<i class="fa-solid fa-check"></i> <span>تمت الإضافة لجدولك</span>';
+      btnBookOffer.style.background = '#059669';
+    } else {
+      btnBookOffer.innerHTML = '<i class="fa-solid fa-calendar-plus"></i> <span>احجزي هذا العرض الآن</span>';
+      btnBookOffer.style.background = 'linear-gradient(135deg, #831843, var(--primary))';
+    }
+
+    document.getElementById('offerModal').classList.add('active');
+  }
+
+  function closeOfferModal() {
+    document.getElementById('offerModal').classList.remove('active');
+  }
+
+  // إضافة العرض مباشرة إلى قائمة الحجز
+  document.getElementById('btnBookOffer').addEventListener('click', () => {
+    if (!activeOfferObj) return;
+
+    const existingIdx = bookedServices.findIndex(b => b.id === activeOfferObj.id);
+    if (existingIdx === -1) {
+      bookedServices.push(activeOfferObj);
+    }
+    
+    updateBubble();
+    closeOfferModal();
+    openBookingModal();
+  });
+
+  // رسم المنيو بحسب التصنيف
+  function renderServices(category = 'all') {
+    const grid = document.getElementById('servicesGrid');
+    grid.innerHTML = '';
+
+    const list = category === 'all' 
+      ? servicesData 
+      : servicesData.filter(s => s.cat === category);
+
+    list.forEach(srv => {
+      const isBooked = bookedServices.some(b => b.id === srv.id);
+      
+      const card = document.createElement('div');
+      card.className = 'service-card';
+      card.innerHTML = `
+        <div class="img-box">
+          <span class="card-tag">${srv.tag}</span>
+          <img src="${srv.img}" alt="${srv.title}" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="srv-cat">${srv.cat}</span>
+          <h3 class="srv-title">${srv.title}</h3>
+          <p class="srv-desc">${srv.desc}</p>
+          <div class="srv-footer">
+            <button class="btn-book ${isBooked ? 'booked' : ''}" onclick="toggleService(${srv.id})">
+              ${isBooked ? '<i class="fa-solid fa-check"></i> تم الاختيار' : '<i class="fa-solid fa-plus"></i> احجزي الآن'}
+            </button>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  // إدارة اختيار الخدمات
+  window.toggleService = function(id) {
+    const srv = servicesData.find(s => s.id === id);
+    const existingIdx = bookedServices.findIndex(b => b.id === id);
+    
+    if (existingIdx > -1) {
+      bookedServices.splice(existingIdx, 1);
+    } else {
+      bookedServices.push(srv);
+    }
+    
+    updateBubble();
+    const activeCat = document.querySelector('.cat-btn.active').dataset.cat;
+    renderServices(activeCat);
+  };
+
+  function updateBubble() {
+    const bubble = document.getElementById('bookingBubble');
+    document.getElementById('bubbleCount').innerText = bookedServices.length;
+    
+    if (bookedServices.length > 0) {
+      bubble.style.transform = 'translateX(-50%) translateY(0)';
+    } else {
+      bubble.style.transform = 'translateX(-50%) translateY(120px)';
+    }
+  }
+
+  window.openBookingModal = function() {
+    const listEl = document.getElementById('selectedList');
+    listEl.innerHTML = '';
+
+    bookedServices.forEach(b => {
+      listEl.innerHTML += `
+        <div class="sel-item">
+          <div>
+            <div class="sel-name">${b.title}</div>
+            <div class="sel-cat">${b.cat}</div>
+          </div>
+          <div style="display:flex; align-items:center;">
+            <button class="sel-remove" onclick="removeSelectedService(${b.id})"><i class="fa-solid fa-trash-can"></i></button>
+          </div>
+        </div>
+      `;
+    });
+
+    document.getElementById('bookingModal').classList.add('active');
+  };
+
+  window.closeBookingModal = function() {
+    document.getElementById('bookingModal').classList.remove('active');
+  };
+
+  window.removeSelectedService = function(id) {
+    const idx = bookedServices.findIndex(b => b.id === id);
+    if (idx > -1) bookedServices.splice(idx, 1);
+    
+    updateBubble();
+    const activeCat = document.querySelector('.cat-btn.active').dataset.cat;
+    renderServices(activeCat);
+
+    if (bookedServices.length === 0) {
+      closeBookingModal();
+    } else {
+      openBookingModal();
+    }
+  };
+
+  // توليد بطاقة المعاينة
+  window.generateTicketPreview = function() {
+    if (bookedServices.length === 0) return;
+    const name = document.getElementById('custName').value.trim() || 'عميلة محترمة';
+    const day = document.getElementById('bookingDay').value;
+    const time = document.getElementById('bookingTime').value;
+
+    const servicesNames = bookedServices.map(s => s.title).join(' + ');
+    const refCode = 'ROYAL-' + Math.floor(1000 + Math.random() * 9000);
+
+    document.getElementById('ticketCode').innerText = refCode;
+    document.getElementById('tName').innerText = name;
+    document.getElementById('tDateTime').innerText = `${day} - ${time}`;
+    document.getElementById('tServices').innerText = servicesNames;
+
+    closeBookingModal();
+    document.getElementById('ticketModal').classList.add('active');
+  };
+
+  // إرسال الحجز إلى واتساب الرقم المحدد
+  window.sendToWhatsApp = function() {
+    const name = document.getElementById('tName').innerText;
+    const ref = document.getElementById('ticketCode').innerText;
+    const dateTime = document.getElementById('tDateTime').innerText;
+    const services = document.getElementById('tServices').innerText;
+
+    const message = `مرحباً، أود تأكيد حجز جديد في Royal Beauty:%0A` +
+      `📌 رقم الحجز: ${ref}%0A` +
+      `👤 اسم العميلة: ${name}%0A` +
+      `📅 الموعد: ${dateTime}%0A` +
+      `✨ الخدمات: ${services}`;
+
+    const phoneNumber = "963980507641";
+    window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+  };
+
+  window.closeTicketModal = function() {
+    document.getElementById('ticketModal').classList.remove('active');
+  };
+
+  window.resetAll = function() {
+    closeTicketModal();
+    bookedServices = [];
+    updateBubble();
+    const activeCat = document.querySelector('.cat-btn.active').dataset.cat;
+    renderServices(activeCat);
+    document.getElementById('custName').value = '';
+  };
+
+  // ربط أزرار الأقسام
+  document.querySelectorAll('.cat-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderServices(btn.dataset.cat);
+    });
+  });
+
+  // تشغيل أولي
+  initCoverflow();
+  renderServices();
+  updateBubble();
+</script>
+
+</body>
+</html>
