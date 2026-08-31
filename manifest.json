@@ -1,0 +1,20 @@
+{
+  "name": "Royal Beauty Salon",
+  "short_name": "Royal Beauty",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbf9f7",
+  "theme_color": "#c59b67",
+  "icons": [
+    {
+      "src": "https://res.cloudinary.com/dvzg70krq/image/upload/v1788190027/logo_zmasmh.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "https://res.cloudinary.com/dvzg70krq/image/upload/v1788190027/logo_zmasmh.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
